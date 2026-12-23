@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f4401f">
+<title>Линия</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4401f'/%3E%3Cpath d='M6 21c4-14 8-14 10-5s6 8 10-5' fill='none' stroke='%231b0d22' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/*FONT*/
+:root{--ink:#1b0d22;--paper:#f4401f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--paper);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font:400 13px/1.35 Unbounded,system-ui,sans-serif;color:var(--ink);transition:color .8s}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='6' fill='%23fff' stroke='%231b0d22' stroke-width='3'/%3E%3C/svg%3E") 12 12,crosshair}
+.margin{position:fixed;z-index:2;opacity:0;pointer-events:none;transition:opacity .9s .6s}
+.on .margin{opacity:1}
+.drawing .margin{opacity:.25;transition-delay:0s;transition-duration:.25s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:12px;pointer-events:none}
+.on button:not(:disabled){pointer-events:auto}
+.drawing button{pointer-events:none!important}
+button:focus-visible{outline:3px solid currentColor;outline-offset:-3px;border-radius:12px}
+#sound{left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}
+#sheet{right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+#foot{left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+#caption{font-size:clamp(17px,2.1vw,28px);line-height:1.2;text-align:center;text-wrap:balance;padding:0 24px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+#caption.show{opacity:1;transform:none}
+#finds{display:flex;flex-wrap:wrap;justify-content:center;max-width:min(96vw,760px)}
+.find{width:44px;height:44px;padding:8px;display:grid;place-items:center;transition:transform .25s}
+.find i{width:5px;height:5px;border-radius:9px;background:currentColor;opacity:.5}
+.find.act i{border-radius:0;transform:rotate(45deg)}
+.find svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+.find.act svg{stroke-width:1.8}
+.find circle{fill:currentColor}
+button.find:not(:disabled):hover{transform:translateY(-4px)}
+@keyframes pop{from{transform:scale(0) rotate(-50deg)}}
+#fail{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-size:18px;background:var(--paper);z-index:9}
+#fail[hidden]{display:none}
+@media(max-width:760px){.find{width:44px;height:40px;padding:7px}#finds{max-width:360px}}
+@media(max-height:460px){.find{width:38px;height:34px;padding:5px}#foot{gap:4px;bottom:4px}}
+@media(prefers-reduced-motion:reduce){.find svg{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Лист. Проведи линию – она оживёт." tabindex="0"></canvas>
+<button id="sound" class="margin" aria-pressed="true">звук</button>
+<button id="sheet" class="margin">новый лист</button>
+<div id="foot" class="margin"><p id="caption" role="status"></p><div id="finds"></div></div>
+<div id="fail" hidden>Нужен браузер с поддержкой WebGL 2.</div>
+<script>/*APP*/</script>
+</body>
+</html>
